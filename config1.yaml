@@ -1,0 +1,45 @@
+mixed-port: 7890
+allow-lan: true
+bind-address: 0.0.0.0
+mode: rule
+log-level: info
+
+proxies:
+  - name: tor1
+    type: http
+    server: 127.0.0.1
+    port: 19061
+
+  - name: tor2
+    type: http
+    server: 127.0.0.1
+    port: 19062
+
+  - name: tor3
+    type: http
+    server: 127.0.0.1
+    port: 19063
+
+  - name: tor4
+    type: http
+    server: 127.0.0.1
+    port: 19064
+
+proxy-groups:
+  - name: AUTO
+    type: url-test
+    proxies:
+      - tor1
+      - tor2
+      - tor3
+      - tor4
+    url: http://www.gstatic.com/generate_204
+    interval: 300
+
+  - name: PROXY
+    type: select
+    proxies:
+      - AUTO
+
+rules:
+  - MATCH,PROXY
